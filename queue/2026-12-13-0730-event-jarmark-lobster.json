@@ -1,0 +1,14 @@
+{
+  "profile": "event",
+  "type": "reel",
+  "publish_at": "2026-12-13T07:30:00+01:00",
+  "networks": [
+    "instagram",
+    "facebook"
+  ],
+  "media": [
+    "https://raw.githubusercontent.com/dawidsbrzozowski/avufu-event-social/main/social/2026-w50/jarmark/ROLKA-A-lobster-NEON.mp4"
+  ],
+  "caption": "Wrocławski lobster = kanapka za 100 zł",
+  "status": "approved"
+}
