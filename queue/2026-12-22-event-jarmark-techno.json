@@ -1,0 +1,14 @@
+{
+  "profile": "event",
+  "type": "reel",
+  "publish_at": "2026-12-22T18:00:00+01:00",
+  "networks": [
+    "instagram",
+    "facebook"
+  ],
+  "media": [
+    "https://raw.githubusercontent.com/dawidsbrzozowski/avufu-event-social/main/social/2026-w50/jarmark/ROLKA-B-techno-NEON.mp4"
+  ],
+  "caption": "Świąteczne techno na jarmarku było tak mocne, że konik upadł 🐴",
+  "status": "approved"
+}
