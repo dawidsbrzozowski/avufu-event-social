@@ -1,0 +1,12 @@
+name: Statystyki rolek (tylko odczyt)
+on: workflow_dispatch
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Event
+        env:
+          IG_TOKEN: ${{ secrets.TRAINING_IG_TOKEN }}
+          IG_USER_ID: "17841460345842460"
+        run: python scripts/stats.py
