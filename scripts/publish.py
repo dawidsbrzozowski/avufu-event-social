@@ -19,6 +19,8 @@ Typy postow (pole "type"):
   - "reel"  - Rolka (IG Reels / FB video_reels), wideo pionowe 9:16, z podpisem.
 Zdjecie vs wideo rozpoznawane po rozszerzeniu media (.mp4/.mov = wideo).
 Dla reel opcjonalne pole "cover" (link do okladki JPG) dotyczy Instagrama.
+Dla reel opcjonalne pole "trial": "MANUAL" lub "SS_PERFORMANCE" -> rolka probna IG
+(tylko dla nieobserwujacych; MANUAL = do obserwujacych udostepniasz recznie w apce).
 
 Zero zaleznosci - tylko biblioteka standardowa Pythona.
 Uruchamiany przez .github/workflows/publish.yml (cron / recznie) albo lokalnie.
@@ -144,13 +146,18 @@ def publish_instagram_story(token, ig_id, url):
     return ig_publish_container(token, ig_id, cid)
 
 
-def publish_instagram_reel(token, ig_id, url, caption, cover=None, share_to_feed=True):
-    """Rolka IG. Wideo pionowe 9:16, z podpisem. Opcjonalna okladka (cover)."""
+def publish_instagram_reel(token, ig_id, url, caption, cover=None, share_to_feed=True, trial=None):
+    """Rolka IG. Wideo pionowe 9:16, z podpisem. Opcjonalna okladka (cover).
+    trial = "MANUAL" / "SS_PERFORMANCE" -> rolka probna (Trial Reel), widza ja tylko
+    NIEobserwujacy. Wtedy wysylamy trial_params zamiast share_to_feed."""
     if not ig_id:
         raise RuntimeError("brak IG_USER_ID")
     params = {"media_type": "REELS", "video_url": url, "caption": caption,
-              "share_to_feed": "true" if share_to_feed else "false",
               "access_token": token}
+    if trial:
+        params["trial_params"] = json.dumps({"graduation_strategy": trial})
+    else:
+        params["share_to_feed"] = "true" if share_to_feed else "false"
     if cover:
         params["cover_url"] = cover
     cid = api(f"{ig_id}/media", params)["id"]
@@ -234,11 +241,11 @@ def publish_facebook_reel(token, page_id, url, caption):
 
 # ---------- rozdzielacz typow ----------
 
-def do_instagram(ptype, token, ig_id, media, caption, cover=None):
+def do_instagram(ptype, token, ig_id, media, caption, cover=None, trial=None):
     if ptype == "story":
         return publish_instagram_story(token, ig_id, media[0])
     if ptype == "reel":
-        return publish_instagram_reel(token, ig_id, media[0], caption, cover)
+        return publish_instagram_reel(token, ig_id, media[0], caption, cover, trial=trial)
     return publish_instagram(token, ig_id, media, caption)
 
 
@@ -300,7 +307,7 @@ def main():
         try:
             if "instagram" in networks and not published_ok(results.get("instagram")):
                 tok, ig = ig_creds(profile)
-                results["instagram"] = do_instagram(ptype, tok, ig, media, cap_ig, cover)
+                results["instagram"] = do_instagram(ptype, tok, ig, media, cap_ig, cover, post.get("trial"))
             if "facebook" in networks and not published_ok(results.get("facebook")):
                 tok, page = fb_creds(profile)
                 results["facebook"] = do_facebook(ptype, tok, page, media, cap_fb)
