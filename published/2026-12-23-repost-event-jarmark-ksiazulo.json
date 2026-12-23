@@ -9,5 +9,9 @@
     "https://raw.githubusercontent.com/dawidsbrzozowski/avufu-event-social/main/social/2026-w50/jarmark/ksiazulo-reel-krotki.mp4"
   ],
   "caption": "Jarmark",
-  "status": "approved"
+  "status": "published",
+  "published_at": "2026-12-23T13:44:45.170729+00:00",
+  "results": {
+    "instagram": "https://www.instagram.com/reel/DhSw3rgB2S0/"
+  }
 }
