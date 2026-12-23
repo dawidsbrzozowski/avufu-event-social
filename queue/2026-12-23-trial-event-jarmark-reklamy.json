@@ -10,7 +10,7 @@
     "https://raw.githubusercontent.com/dawidsbrzozowski/avufu-event-social/main/social/2026-w50/jarmark/ROLKA-C-reklamy-NEON.mp4"
   ],
   "caption": "Dałem 400 zł na reklamy i nie przyszedł ani jeden klient 🎄",
-  "status": "error",
+  "status": "hold",
   "error": "Graph API 400: {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"error_subcode\":2207081,\"is_transient\":false,\"error_user_msg\":\"Konto na Instagramie nie spełnia wymogu dotyczącego liczby obserwatorów, aby można było tworzyć rolki próbne.\",\"error_user_title\":\"Rolka próbna – niewystarczająca liczba obserwatorów\",\"fbtrace_id\":\"AWZ_QnjKXL3etU0LlikLFze\"}}",
   "results": {}
 }
