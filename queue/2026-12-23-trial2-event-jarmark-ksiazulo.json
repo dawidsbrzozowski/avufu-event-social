@@ -1,0 +1,14 @@
+{
+  "profile": "event",
+  "type": "reel",
+  "trial": "MANUAL",
+  "publish_at": "2026-12-23T14:00:00+01:00",
+  "networks": [
+    "instagram"
+  ],
+  "media": [
+    "https://raw.githubusercontent.com/dawidsbrzozowski/avufu-event-social/main/social/2026-w50/jarmark/ksiazulo-reel-krotki.mp4"
+  ],
+  "caption": "Jarmark",
+  "status": "approved"
+}
