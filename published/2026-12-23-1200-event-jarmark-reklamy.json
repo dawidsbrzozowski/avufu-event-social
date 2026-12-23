@@ -10,5 +10,10 @@
     "https://raw.githubusercontent.com/dawidsbrzozowski/avufu-event-social/main/social/2026-w50/jarmark/ROLKA-C-reklamy-NEON.mp4"
   ],
   "caption": "Dałem 400 zł na reklamy i nie przyszedł ani jeden klient 🎄",
-  "status": "approved"
+  "status": "published",
+  "published_at": "2026-12-23T11:04:31.533568+00:00",
+  "results": {
+    "instagram": "https://www.instagram.com/reel/DhSeKeOB2ai/",
+    "facebook": "https://www.facebook.com/reel/1187545634013928"
+  }
 }
